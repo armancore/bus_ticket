@@ -28,11 +28,6 @@ jobs:
       ESEWA_PRODUCT_CODE: ${{ secrets.ESEWA_PRODUCT_CODE || 'EPAYTEST' }}
       ESEWA_STATUS_URL: ${{ secrets.ESEWA_STATUS_URL || 'https://rc.esewa.com.np/api/epay/transaction/status/' }}
     steps:
-      # Hitting the API through Vercel keeps the free Render instance from sleeping
-      # (it idles out after 15 minutes) and checks the whole request path.
-      - name: Keep API awake
-        working-directory: .
-        run: curl -fsS -o /dev/null -m 120 --retry 2 https://sajilo-bus-neon.vercel.app/api/routes/
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
@@ -43,3 +38,12 @@ jobs:
       - run: python manage.py expire_holds
       - run: python manage.py reconcile_esewa
       - run: python manage.py ensure_daily_trips
+      # Hitting the API through Vercel keeps the free Render instance from sleeping
+      # (it idles out after 15 minutes) and checks the whole request path. It runs
+      # last, so an API outage still fails the run without skipping the commands above.
+      # Staying awake costs ~744 of the workspace's 750 free hours a month, so it is
+      # off unless the repository variable KEEP_API_AWAKE is set to "true".
+      - name: Keep API awake
+        if: vars.KEEP_API_AWAKE == 'true'
+        working-directory: .
+        run: curl -fsS -o /dev/null -m 120 --retry 2 https://sajilo-bus-neon.vercel.app/api/routes/

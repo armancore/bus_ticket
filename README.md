@@ -181,7 +181,7 @@ The API runs on Render, the React frontend on Vercel, and PostgreSQL on Supabase
 3. In Render, choose **New > Blueprint**, select the repository, and paste the Supabase URL when asked for `DATABASE_URL`.
 4. In Vercel, import the repository as a project named `sajilo-bus` with **Root Directory** set to `frontend`. Vercel detects Vite and needs no environment variables.
 5. If either host gives a different URL than `sajilo-bus-api-4zmo.onrender.com` or `sajilo-bus-neon.vercel.app`, update the values marked `URL` in `render.yaml` and the rewrite in `frontend/vercel.json`, then push.
-6. In GitHub, add the same Supabase URL as the repository secret `DATABASE_URL` (**Settings > Secrets and variables > Actions**) so the maintenance workflow can run.
+6. In GitHub, add the same Supabase URL as the repository secret `DATABASE_URL` (**Settings > Secrets and variables > Actions**) so the maintenance workflow can run. To stop the free Render instance from sleeping, also add the repository variable `KEEP_API_AWAKE` set to `true`; this uses nearly all of the workspace's 750 free instance hours a month, so leave it unset if other free services share the workspace.
 7. Render's shell is a paid feature, so create the administrator, and optionally demo data, from your own machine against Supabase. In PowerShell from the repository root:
 
    ```powershell
