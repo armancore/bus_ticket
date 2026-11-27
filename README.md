@@ -1,6 +1,6 @@
 # Sajilo Bus Ticket Booking System
 
-A portfolio-ready bus booking application with a Django REST API and a separate React frontend. Customers can search trips, hold seats safely, pay through the eSewa UAT sandbox, and print QR tickets. Operators manage only their own fleet and schedules, while administrators see system-wide booking analytics.
+A bus booking application with a Django REST API and a separate React frontend. Customers can search trips, hold seats safely, pay through the eSewa UAT sandbox, and print QR tickets. Operators manage only their own fleet and schedules, while administrators see system-wide booking analytics.
 
 ## Author
 
